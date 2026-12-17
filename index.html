@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>AI 公文分文體驗</title>
+<meta name="claude:search" content="JCMIT 2026 論文 #66 的手機互動海報，介紹以 AI 協助醫院公文分文的成果。讀者可試分三則虛構公文，看 AI 如何判斷並亮出信心燈號，再點選圖表查看正確率與處理時間。單頁捲動，淺薄荷綠與白色版面。也可稱為電子海報、interactive poster。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--bg:light-dark(#fff,#0c1a19);--ink:light-dark(#10302d,#e9f3f1);--mute:light-dark(#4d6663,#a3bab7);--line:light-dark(#cfdcda,#2b4340);--soft:light-dark(#eef8f6,#14302d);--teal:light-dark(#00857a,#4fc9bd);--field:light-dark(#00857a,#00695f);--hero:light-dark(#c3ebe4,#0f4640);--deep:light-dark(#e6f6f3,#102825);--edge:light-dark(#8cc9c0,#3d6b65);--g:light-dark(#14804a,#4cc98a);--y:#f79a0e;--r:light-dark(#c8322f,#ff7f78);--gray:light-dark(#a9b8b6,#617572)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding:clamp(44px,7vw,80px) max(20px,calc((100vw - 960px)/2))}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}h2{font-size:clamp(27px,6.5vw,40px);line-height:1.3;font-weight:900;text-wrap:balance}h3{font-size:20px;line-height:1.4}
+h2+p{margin-top:12px;max-width:40em}i{font-style:normal;display:inline-block}
+button,summary{font:inherit;cursor:pointer}button{min-height:48px;border-radius:8px}:focus-visible{outline:3px solid #f2b632;outline-offset:3px}
+.note{font-size:13px;line-height:1.6;color:var(--mute)}
+.seg{display:flex;gap:6px;margin:24px 0 16px}.seg button{flex:1;padding:6px 2px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:500;font-size:15px}.seg button[aria-pressed=true]{background:var(--field);color:#fff;border-color:var(--field)}
+svg text{font-family:inherit;font-size:13px;fill:var(--mute)}.chart{width:100%;display:block;touch-action:pan-y;cursor:pointer}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:#fff;color:#10302d;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(20px,calc((100vw - 960px)/2))}.top img{width:150px;height:auto;display:block}.top b{font-size:14px;line-height:1.35;text-align:right}
+.hero{background:var(--hero);padding-block:36px 0;overflow:hidden}
+.hero h1{font-size:clamp(34px,8.8vw,52px);line-height:1.2;font-weight:900}.hero .sub{font-size:19px;font-weight:500;margin-top:8px}
+.hero .by{font-size:14px;line-height:1.7;margin-top:14px}
+.pic{display:block;color:inherit;text-decoration:none;position:relative;max-width:560px;height:330px;margin:26px auto 0}
+.pic>svg{position:absolute;left:0;top:0;width:100%;height:250px}
+.go{position:absolute;left:0;right:0;bottom:28px;margin:auto;width:min(320px,92%);display:flex;align-items:center;justify-content:center;gap:16px;min-height:74px;background:#00857a;color:#fff;font-size:22px;line-height:1.35;font-weight:900;border-radius:16px;box-shadow:0 6px 0 #005a52;transition:transform .1s,box-shadow .1s}.go small{display:block;font-size:14px;font-weight:500}.go::after{content:"";position:absolute;inset:0;border-radius:16px;border:3px solid #00857a;animation:ring 2s ease-out infinite}
+.pic:active .go{transform:translateY(5px);box-shadow:0 1px 0 #005a52}.tap{width:44px;height:44px;flex:none;animation:tap 2s ease-in-out infinite}.rip{transform-origin:19px 13px;animation:rip 2s ease-out infinite}
+@keyframes ring{0%,35%{transform:none;opacity:.8}100%{transform:scale(1.08,1.32);opacity:0}}@keyframes tap{0%,60%,100%{transform:none}30%{transform:translateY(5px) scale(.92)}}@keyframes rip{0%,30%{transform:scale(.3);opacity:0}35%{opacity:1}80%,100%{transform:scale(1.25);opacity:0}}
+</style>
+<header class="top"><img src="logo.png" alt="臺中榮民總醫院" width="560" height="163"><b>JCMIT 2026<br>論文編號 #66</b></header>
+<main>
+<section class="hero band" style="padding-bottom:0;padding-top:36px">
+<h1><i>運用 AI 技術</i><i>優化公文</i><i>分文作業</i></h1><p class="sub">以公立醫學中心為例</p>
+<p class="by">林沛晴¹　王思涵¹　徐懷祖¹　黃淑慧¹　陳盈太²*<br>臺中榮民總醫院 ¹總務室文書組　²資訊室</p>
+<a class="pic" href="#try" aria-label="換你來分文，點我試玩，三則公文約兩分鐘"><svg viewBox="0 0 560 250" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<path d="M138 46 382 18 410 270 160 290z" fill="#86cfc5"/><path d="M146 40 380 30 392 280 158 290z" fill="#eefaf7"/><path d="M130 24h244v240H130z" fill="#fff"/><path d="M356 24h18v240h-18z" fill="#e6efed"/>
+<text x="243" y="62" text-anchor="middle" style="font-size:25px;font-weight:900;fill:#10302d;letter-spacing:14px">函</text>
+<path d="M152 24v240" stroke="#c8322f" stroke-dasharray="3 6" stroke-width="1.5"/>
+<g fill="#9db3b0"><path d="M170 84h92v7h-92zM170 102h122v7H170z"/><path fill="#10302d" d="M170 128h34v10h-34zM214 128h116v10H214z"/><path d="M214 146h92v7h-92zM170 170h160v7H170z"/></g>
+<rect x="352" y="64" width="72" height="176" rx="20" fill="#86cfc5"/><rect x="344" y="56" width="72" height="176" rx="20" fill="#3f9389"/><path d="M364 56h-0a20 20 0 0 0-20 20v136a20 20 0 0 0 6 14V70a20 20 0 0 1 14-14z" fill="#62b3a9"/>
+<circle cx="380" cy="89" r="20" fill="#f4605a"/><circle cx="380" cy="143" r="20" fill="#ffb02e"/><circle cx="380" cy="197" r="20" fill="#3fe093"/><path d="m371 197 7 7 12-14" fill="none" stroke="#073b37" stroke-width="5"/></svg>
+<span class="go"><span>換你來分文<small>點我試玩，3 則約 2 分鐘</small></span><svg class="tap" viewBox="0 0 48 48" aria-hidden="true"><circle class="rip" cx="19" cy="13" r="10" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M16 14a3.5 3.5 0 0 1 7 0v11l11 2.6a5 5 0 0 1 3.8 5.8L36 43H20l-9.5-11.5a3.2 3.2 0 0 1 4.6-4.4L16 28z" fill="#fff"/></svg></span></a>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding-block:20px 12px}.nums a{color:inherit;text-decoration:none;padding:14px 0}.nums b{display:block;font-size:clamp(34px,9.5vw,46px);line-height:1.15;font-weight:900;color:var(--teal);white-space:nowrap}.nums small{font-size:16px;font-weight:700;margin-left:3px}.nums span{display:block;font-weight:500;line-height:1.45}.nums .note{margin-top:2px}
+@media(min-width:760px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}.nums b{font-size:38px}}
+</style>
+<nav class="nums band" style="padding-block:20px 16px" aria-label="主要成果">
+<a href="#accuracy"><b>17,429<small>件</small></b><span>累計處理公文</span><span class="note">2025.10–2026.09</span></a>
+<a href="#accuracy"><b>94<small>%</small></b><span>整體建議分文正確率</span><span class="note">高信心案件 97.9%</span></a>
+<a href="#time"><b>40→6<small>分鐘</small></b><span>每件平均處理時間</span><span class="note">效率約 6.7 倍</span></a>
+<a href="#rework"><b>↓58<small>%</small></b><span>每日平均改分件數</span><span class="note">9.5 → 3.99 件</span></a>
+</nav>
+
+<style>
+.try{background:var(--deep)}
+.play{max-width:620px;margin:24px auto 0}.prog{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+.doc{background:#fff;color:#1b2b29;border-radius:4px;padding:20px 20px 22px 34px;position:relative;box-shadow:0 0 0 1px var(--edge),7px 7px 0 var(--edge)}.doc::before{content:"";position:absolute;left:16px;top:14px;bottom:14px;border-left:2px dashed #c8322f}
+.doc h3{text-align:center;font-size:21px}.doc dl{font-size:15px;line-height:1.65;display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px 8px;margin-top:8px}.doc dt{font-weight:700}
+.doc mark{background:none;color:inherit}.doc.lit mark{background:#ffe08a;box-shadow:0 0 0 2px #ffe08a}
+.ask{font-size:18px;font-weight:700;margin:24px 0 10px}.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.opts button{min-height:56px;border:1.5px solid var(--edge);background:var(--bg);color:var(--ink);font-weight:700;font-size:17px}.opts button:disabled{cursor:default;opacity:.45}.opts button[aria-pressed=true]{background:var(--field);border-color:var(--field);color:#fff;opacity:1}
+.steps{list-style:none;padding:0;margin:26px 0 0}.steps li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--edge);font-size:15px;line-height:1.6;animation:in .35s both}.steps b{color:light-dark(#00695f,#8fded4)}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.res{background:#fff;box-shadow:0 0 0 1px var(--edge);color:#10302d;border-radius:10px;padding:20px;margin-top:14px;animation:in .4s both;scroll-margin:20px}.lampr{display:flex;gap:14px;align-items:center}.lamp{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:900;background:var(--c)}.lampr b{font-size:21px;line-height:1.35;display:block}.lampr div span{display:block;font-size:15px}.res p{margin-top:12px;font-size:15.5px}
+.next{width:100%;margin-top:18px;border:0;background:#00857a;color:#fff;font-size:17px;font-weight:700;min-height:54px}
+.lights{display:grid;gap:12px;list-style:none;padding:0;margin:16px 0}.lights li{display:flex;gap:12px;align-items:center;font-size:15.5px;line-height:1.5}.lights .lamp{width:38px;height:38px;font-size:20px}.lights b{display:block}
+</style>
+<section class="try band" id="try"><h2>這封公文，該分給誰？</h2><p>先選你認為的承辦單位，再看 AI 怎麼判斷。共三則。</p>
+<p class="note" style="margin-top:8px">情境示意：公文內容與比對結果皆為虛構，並非實際系統。</p>
+<div class="play" id="play"></div></section>
+
+<style>
+.vol{display:grid;gap:12px;margin:24px 0 10px;list-style:none;padding:0}.vol li{display:grid;grid-template-columns:3.2em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:15px}.vol .bar{display:flex;height:36px}.vol .e{background:var(--field);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;padding-left:9px}.vol .p{background:var(--gray)}.vol b{text-align:right}
+.two{display:grid;gap:16px 40px;margin-top:22px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}.two b{display:block;font-size:19px}
+</style>
+<section class="band"><h2><i>電子收文四年增加約 55%，</i><i>分文卻全靠人判斷</i></h2><p>本院是中部唯一公立醫學中心，2021–2025 年電子收文年均逾 1.6 萬件。</p>
+<ul class="vol" id="vol"></ul><p class="note">青綠色為電子收文，灰色為紙本公文，右側為總收文件數。</p>
+<div class="two"><p><b>分工細，難判斷</b>51 個一級單位，加上 30 餘個任務編組。</p><p><b>人力少，易誤分</b>人力難增補，新進與代理人員容易分錯，退文又得重複溝通。</p></div></section>
+
+<style>
+.how{background:var(--soft)}.tl{list-style:none;padding:0;margin:26px 0 0}.tl li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:26px;padding-bottom:20px;position:relative}.tl li::before{content:"";position:absolute;left:calc(5em + 8px);top:8px;width:12px;height:12px;border-radius:50%;background:var(--teal)}.tl li:not(:last-child)::after{content:"";position:absolute;left:calc(5em + 13px);top:22px;bottom:-6px;border-left:2px solid var(--teal)}.tl b{white-space:nowrap}
+@media(min-width:760px){.tl{display:grid;grid-template-columns:repeat(5,1fr)}.tl li{display:block;padding:26px 8px 0 0}.tl li b{display:block}.tl li::before{left:0;top:0}.tl li:not(:last-child)::after{left:16px;right:4px;top:5px;bottom:auto;border-left:0;border-top:2px solid var(--teal)}}
+</style>
+<section class="band how"><h2><i>不重建系統、</i><i>不改變流程</i></h2><p>以 2018–2024 年歷史公文建模，全部部署在院內。人工改分與結案承辦單位每日回寫 AI 資料庫，讓下一次建議更準。</p>
+<ol class="tl"><li><b>2025.08</b><span>資料建置</span></li><li><b>2025.09</b><span>功能測試</span></li><li><b>2025.10</b><span>上線，半自動</span></li><li><b>2025.11</b><span>全自動</span></li><li><b>2026.09</b><span>成效評估</span></li></ol></section>
+
+<style>
+.read{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-height:56px}.read b{font-size:38px;line-height:1.2;font-weight:900}.say{min-height:3.4em}
+.rw{display:grid;gap:12px;margin-top:22px}.rw div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:center;line-height:1.35}.rw span{display:flex;align-items:center;height:50px;padding-left:12px;font-size:20px;font-weight:900;white-space:nowrap}
+</style>
+<section class="band" id="accuracy"><h2><i>三種燈號，</i><i>準確度真的不同</i></h2><p>整體正確率由 91.0% 起步，2025 年 12 月後維持在 93–95%。切換燈號，點圖上的月份看數值。</p>
+<div class="seg" id="aseg" role="group" aria-label="選擇信心水準"></div><div class="read" aria-live="polite"><b id="av"></b><span id="am"></span></div>
+<svg class="chart" id="ac" height="270" tabindex="0" role="img" aria-label="各信心水準每月正確率折線圖，可用左右方向鍵切換月份"></svg>
+<p class="say" id="as" style="margin-top:10px"></p><p class="note">n = 17,429。標「約」的數值由海報圖表讀取。縱軸自 75% 起。</p></section>
+
+<section class="band" id="time" style="border-top:1px solid var(--line)"><h2><i>全自動之後，</i><i>等待時間才真正降下來</i></h2><p>半自動的第一個月仍約 41 分鐘；隔月全自動，降到 6 分 49 秒。</p>
+<div class="seg" id="tseg" role="group" aria-label="選擇分文階段"></div><div class="read" aria-live="polite"><b id="tv"></b><span id="tm"></span></div>
+<svg class="chart" id="tc" height="250" tabindex="0" role="img" aria-label="單件平均處理時間長條圖，可用左右方向鍵切換月份"></svg>
+<p class="note" style="margin-top:10px">單位：分鐘／件。標「約」的數值由海報圖表讀取。</p>
+<div id="rework" style="padding-top:44px"><h3>每天要改分的公文，少了一半以上</h3><div class="rw"><div><p>上線前<br><small class="note">2025.01–09</small></p><p><span style="background:var(--gray);color:#10302d">9.5 件</span></p></div><div><p>上線後<br><small class="note">每日平均</small></p><p><span style="background:var(--field);color:#fff;width:42%">3.99 件</span></p></div></div></div></section>
+
+<style>
+.end{background:var(--hero)}.end .two b{font-size:20px}details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{padding:15px 0;font-weight:700;font-size:17px}details>:not(summary){padding-bottom:18px}details ul,details ol{padding-left:1.4em}details li{margin-bottom:8px;overflow-wrap:anywhere}.ref{font-size:14px;line-height:1.65}
+footer{background:var(--field);color:#fff;font-size:15px}footer a{color:#fff;display:inline-block;padding:6px 0}
+</style>
+<section class="band end"><h2><i>讓 AI 處理重複，</i><i>讓人類專注專業</i></h2><div class="two"><p><b>可以複製的做法</b>整合型升級、信心燈號與回饋學習，構成人機協作的風險控管框架，可複製於其他公立醫療機構。</p><p><b>還沒解決的事</b>這是單一機構、約一年的觀察，低信心案件仍需人工。未來將延伸至摘要生成與例稿建議。</p></div></section>
+<section class="band"><h2 style="margin-bottom:20px">想再深入一點</h2>
+<details><summary>研究目的與評估方式</summary><p>在「不重建系統、不改變流程」前提下導入 AI 自動分文，以上線一年數據評估正確率、處理時效與管理效益。評估指標為正確率、處理時間與改分件數，基準為 2025 年 1–9 月。</p></details>
+<details><summary>文獻回顧</summary><ul><li>政策：生成式 AI 參考指引與 AI 新十大建設，推動行政 AI 化 [1–3]。</li><li>技術：BERT 語意向量結合向量檢索，可比對新進與歷史文件 [5]。</li><li>人機協作：自動化易致過度依賴，須保留人工覆核機制 [6]。</li></ul></details>
+<details><summary>參考文獻</summary><ol class="ref"><li>行政院（2023）。行政院及所屬機關使用生成式AI參考指引。台北：行政院。</li><li>國家科學及技術委員會（2023）。行政院及所屬機關（構）使用生成式AI參考指引。</li><li>國家發展委員會（2025）。AI新十大建設推動方案。</li><li>臺中榮民總醫院總務室、資訊室（2025）。運用AI技術優化公文分文作業智慧解決方案成果報告書。</li><li>Devlin J, Chang MW, Lee K, Toutanova K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. NAACL-HLT.</li><li>Parasuraman R, Manzey DH. (2010). Complacency and bias in human use of automation. Human Factors, 52(3), 381–410.</li></ol></details></section>
+</main>
+<footer class="band" style="padding-block:30px"><p>通訊作者：陳盈太</p><a href="mailto:yingtai@vghtc.gov.tw">yingtai@vghtc.gov.tw</a><p><a href="https://www.vghtc.gov.tw/CP/2979/3646">更多資訊（院方網站）</a></p><p style="margin-top:12px;font-size:14px">2026 國際醫學資訊聯合研討會 JCMIT 2026<br><span lang="en">Optimizing Official Document Classification Using Artificial Intelligence: A Case Study of a Public Medical Center</span></p></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L={g:['#14804a','✓','高信心','標準型公文，快速通過'],y:['#f9a11b;color:#3d2600','!','中信心','語意稍複雜，重點確認'],r:['#c8322f','–','低信心','複雜新型態，強制人工']};
+const lamp=k=>`<span class="lamp" style="--c:${L[k][0]}" aria-hidden="true">${L[k][1]}</span>`;
+const cases=[
+{from:'示範市政府',no:'示範字第1150001234號',sub:'有關貴院函詢公務車輛報廢作業一案，復如說明，請查照。',ex:'復貴院 115 年 11 月 12 日<mark>示範院字第1150000567號函</mark>。',o:['資訊室','總務室','人事室','主計室'],ai:'總務室',k:'g',
+ s:['讀出主旨與說明，抓到一組本院發文字號','把內容轉成語意向量','找到本院當初發出的那封函','這是回函，直接對應原承辦單位'],why:'關鍵在說明欄的字號：對方是在回覆本院的函，原本由誰承辦，就回到誰手上。'},
+{from:'示範資安協會',no:'示資字第1150000088號',sub:'檢送「醫療院所<mark>資通安全</mark>教育訓練」簡章，請派員參加並於期限前報名。',ex:'課程全程參與者，核發<mark>研習時數</mark>證明。',o:['人事室','教學部','資訊室','護理部'],ai:'資訊室',k:'y',
+ s:['讀出主旨與說明，沒有回函字號','把內容轉成語意向量','找出 7 封相似的歷史公文','多數決：資訊室 4、人事室 2、教學部 1'],why:'「資安」指向資訊室，「研習時數」又像人事室的業務。AI 給出建議，但提醒承辦人重點確認。'},
+{from:'示範藝文協會',no:'示藝字第1150000007號',sub:'邀請貴院共同辦理「社區健康藝術節」，請協助提供<mark>衛教攤位、志工人力及員工展出作品</mark>，並指派聯絡窗口。',ex:'本活動為<mark>首次辦理</mark>，企劃書如附件。',o:['社工室','護理部','教學部','公關室'],ai:'',k:'r',
+ s:['讀出主旨與說明，沒有回函字號','把內容轉成語意向量','找不到夠相似的歷史公文','票數分散，沒有明顯多數'],why:'一封公文牽涉好幾種業務，又是第一次辦理，分給哪個單位都說得通，沒有標準答案。這時 AI 的建議只能參考，要由人決定。'}];
+const names=['來文解析','BERT 向量','資料庫檢索','邏輯判定'];
+let n=0,picks=[],run=0;const P=$('#play');
+function show(){const c=cases[n];P.innerHTML=`<div class="prog"><span>第 ${n+1} 則，共 3 則</span></div><article class="doc"><h3>函</h3><dl><dt>來文</dt><dd>${c.from}</dd><dt>字號</dt><dd>${c.no}</dd><dt>主旨</dt><dd>${c.sub}</dd><dt>說明</dt><dd>${c.ex}</dd></dl></article><p class="ask">你會分給哪個單位？</p><div class="opts">${c.o.map(o=>`<button type="button" aria-pressed="false">${o}</button>`).join('')}</div><ol class="steps"></ol><div id="out" aria-live="polite"></div>`;
+ P.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>pick(b))}
+function pick(b){const c=cases[n],me=b.textContent,id=++run;picks[n]=me;P.querySelectorAll('.opts button').forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');P.querySelector('.doc').classList.add('lit');
+ const ol=P.querySelector('.steps');c.s.forEach((t,i)=>setTimeout(()=>{if(id!==run)return;ol.insertAdjacentHTML('beforeend',`<li><b>${names[i]}</b><span>${t}</span></li>`);if(!i)ol.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})},calm?0:250+i*750));
+ setTimeout(()=>{if(id!==run)return;const same=me===c.ai,r=c.k==='r';
+  const t=r?`你選了${me}。因為是紅燈，以人的判斷為準。你的決定會回寫資料庫，下次遇到類似公文，AI 就有前例可循。`:same?`你和 AI 的建議一致。`:`你選了${me}，和 AI 的建議不同。實際作業中，承辦人隨時可以改分。`;
+  $('#out').innerHTML=`<div class="res"><div class="lampr">${lamp(c.k)}<div><b>${r?'AI 沒有把握，請你決定':'AI 建議：'+c.ai}</b><span>${L[c.k][2]}：${L[c.k][3]}</span></div></div><p><strong>${t}</strong></p><p>${c.why}</p><button type="button" class="next" id="next">${n<2?'下一則公文':'看結果'}</button></div>`;
+  $('.res').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});$('#next').onclick=()=>{n++;n<3?show():done();P.scrollIntoView({behavior:calm?'auto':'smooth'})}},calm?0:3300)}
+function done(){const k=[0,1].filter(i=>picks[i]===cases[i].ai).length;P.innerHTML=`<div class="res"><h3>${k===2?'前兩則，你和 AI 看法一致':k?'前兩則，你和 AI 有一則一致':'前兩則，你和 AI 都不同'}；第三則由你決定</h3><p>燈號的用意是防止「AI 盲從」，把人力留給真正需要判斷的公文。</p><ul class="lights">${Object.keys(L).map(x=>`<li>${lamp(x)}<span><b>${L[x][2]}</b>${L[x][3]}</span></li>`).join('')}</ul><button type="button" class="next" id="again">再玩一次</button></div>`;$('#again').onclick=()=>{n=0;picks=[];show()}}
+show();
+
+$('#vol').innerHTML=[[2021,12240,18770],[2022,15870,22143],[2023,17807,25235],[2024,18540,26931],[2025,18967,28595]].map(([y,e,t])=>`<li><span>${y}</span><div class="bar"><div class="e" style="width:${e/285.95}%">${e.toLocaleString('en')}</div><div class="p" style="width:${(t-e)/285.95}%"></div></div><b>${t.toLocaleString('en')}</b></li>`).join('');
+
+const M=[10,11,12,1,2,3,4,5,6,7,8,9],ym=i=>`${i<3?2025:2026} 年 ${M[i]} 月`;
+const A=[{n:'整體',c:'var(--ink)',d:[91,92.6,94.7,95,94.5,93.1,94.2,95.2,94.4,93.7,95.1,94.4],x:[0,3,7,11],s:'一年累計整體正確率 94%。'},
+{n:'高',c:'var(--g)',d:[98.2,95.5,97.6,97.7,99.1,97.4,97.2,98.9,98.5,98.4,98.1,98.7],x:[],s:'高信心（綠燈）整體 97.9%，標準型公文可快速通過。'},
+{n:'中',c:'var(--y)',d:[92.1,95.5,95.2,95.7,95.2,93.7,95.1,94.7,95.3,93.5,95.1,94.9],x:[],s:'中信心（黃燈）整體 94.7%，由承辦人重點確認。'},
+{n:'低',c:'var(--r)',d:[76.2,79.5,85.6,85.4,82.1,80.6,85.6,87.4,83.4,82.1,87.4,81.4],x:[],s:'低信心（紅燈）約 76–87%，波動大，所以強制人工審核。'}];
+let a=0,ai=11;
+function drawA(){const s=$('#ac'),w=s.clientWidth;if(!w)return;const l=38,r=w-14,X=i=>l+12+i*(r-l-12)/11,Y=v=>12+(100-v)*8.6;let h='';
+ for(let v=75;v<=100;v+=5)h+=`<path d="M${l} ${Y(v)}H${w}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`;
+ h+=`<path d="M${X(ai)} 12V${Y(75)}" stroke="var(--mute)" stroke-dasharray="3 4"/>`;
+ [...A.keys()].sort((p,q)=>(p===a)-(q===a)).forEach(k=>{const on=k===a;h+=`<path d="M${A[k].d.map((v,i)=>X(i)+' '+Y(v)).join('L')}" fill="none" stroke="${A[k].c}" stroke-width="${on?3.5:1.5}" opacity="${on?1:.3}"/>`;if(on)h+=A[k].d.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===ai?8:4}" fill="${A[k].c}" stroke="var(--bg)" stroke-width="2"/>`).join('')});
+ h+=M.map((m,i)=>`<text x="${X(i)}" y="247" text-anchor="middle" ${i===ai?'style="fill:var(--ink);font-weight:700"':''}>${m}</text>`).join('')+`<text x="${X(0)}" y="266" text-anchor="middle">2025</text><text x="${X(3)}" y="266" text-anchor="middle">2026</text>`;
+ s.innerHTML=h;s._i=x=>Math.max(0,Math.min(11,Math.round((x-l-12)/(r-l-12)*11)));
+ const o=A[a];$('#av').textContent=(o.x.includes(ai)?'':'約 ')+o.d[ai].toFixed(1)+'%';$('#av').style.color=a===2?'#c87400':o.c;$('#am').textContent=ym(ai);$('#as').textContent=o.s;seg('#aseg',a)}
+const seg=(q,k)=>document.querySelectorAll(q+' button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+$('#aseg').innerHTML=A.map((o,i)=>`<button type="button">${i?o.n+'信心':o.n}</button>`).join('');
+document.querySelectorAll('#aseg button').forEach((b,i)=>b.onclick=()=>{a=i;drawA()});
+
+const T=[42.8,38.1,36.7,42.9,37.4,44,43.5,40.3,40.9,41.3,6.8,6.1,5.2,6.6,6.1,6.4,4.9,4.6,5,5.1,5.6],G=[['人工',0,8,'約 40 分鐘','2025 年 1–9 月平均'],['半自動',9,9,'約 41 分鐘','2025 年 10 月，上線首月'],['全自動',10,20,'約 6 分鐘','2025 年 11 月起平均']];
+let t=2,ti=-1;
+function drawT(){const s=$('#tc'),w=s.clientWidth;if(!w)return;const l=28,st=(w-l)/21,Y=v=>12+(50-v)*3.9;let h='';
+ for(let v=0;v<=50;v+=10)h+=`<path d="M${l} ${Y(v)}H${w}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ T.forEach((v,i)=>{const on=ti<0?i>=G[t][1]&&i<=G[t][2]:i===ti;h+=`<rect x="${l+i*st+st*.12}" y="${Y(v)}" width="${st*.76}" height="${v*3.9}" fill="${i<9?'var(--gray)':'var(--teal)'}" opacity="${on?1:.35}"/>`;if([0,3,6,9,12,15,18].includes(i))h+=`<text x="${l+(i+.5)*st}" y="225" text-anchor="middle">${i%12+1}月</text>`});
+ h+=`<text x="${l+.5*st}" y="244" text-anchor="start">2025</text><text x="${l+12*st}" y="244">2026</text>`;
+ s.innerHTML=h;s._i=x=>Math.max(0,Math.min(20,Math.floor((x-l)/st)));
+ const one=ti>=0;$('#tv').textContent=one?(ti===10?'6 分 49 秒':ti===20?'5 分 36 秒':`約 ${Math.round(T[ti])} 分鐘`):G[t][3];$('#tv').style.color=(one?ti<9:t===0)?'var(--ink)':'var(--teal)';$('#tm').textContent=one?`${ti<12?2025:2026} 年 ${ti%12+1} 月`:G[t][4];seg('#tseg',t)}
+$('#tseg').innerHTML=G.map(g=>`<button type="button">${g[0]}</button>`).join('');
+document.querySelectorAll('#tseg button').forEach((b,i)=>b.onclick=()=>{t=i;ti=-1;drawT()});
+const setT=i=>{ti=Math.max(0,Math.min(20,i));t=G.findIndex(g=>ti<=g[2]);drawT()};
+const at=(s,e)=>s._i(e.clientX-s.getBoundingClientRect().left),keys=(s,f)=>s.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();f(d)}});
+const ac=$('#ac'),tc=$('#tc');
+for(const ev of['click','pointermove']){ac.addEventListener(ev,e=>{ai=at(ac,e);drawA()});tc.addEventListener(ev,e=>setT(at(tc,e)))}
+keys(ac,d=>{ai=Math.max(0,Math.min(11,ai+d));drawA()});keys(tc,d=>setT((ti<0?G[t][1]-(d>0):ti)+d));
+const ro=new ResizeObserver(()=>{drawA();drawT()});ro.observe(ac);ro.observe(tc);
+}
+</script></body></html>
